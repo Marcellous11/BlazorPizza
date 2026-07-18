@@ -24,12 +24,12 @@
             <button class="btn btn-success ml-auto" @onclick="OnConfirm">Order ></button>
         </div>
     </div>
-    <input type="range" min="@Pizza.MinimumSize" max="@Pizza.MaximumSize" step="1" @bind="Pizza.Size"/>
+<input type="range" min="@Pizza.MinimumSize" max="@Pizza.MaximumSize" step="1"
+       @bind="Pizza.Size" @bind:event="oninput" />
     
 </div>
 
 @code {
-    [Parameter] public Pizza Pizza { get; set; }
     [Parameter] public Pizza Pizza { get; set; }
     [Parameter] public EventCallback OnCancel { get; set; }
     [Parameter] public EventCallback OnConfirm { get; set; }
